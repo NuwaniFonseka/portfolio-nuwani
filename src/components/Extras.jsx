@@ -114,16 +114,16 @@ export default function Extras() {
 
   return (
     <>
-      <section id="extras" className="py-28 px-6 border-t border-[#1e1e1e]">
+      <section id="extras" className="py-16 md:py-28 px-4 sm:px-6 border-t border-[#1e1e1e]">
         <div className="max-w-6xl mx-auto">
 
           {/* Volunteering */}
-          <div className="reveal flex items-end justify-between mb-10">
-            <p className="text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Volunteering ...</p>
-            <h2 className="text-[clamp(2.5rem,7vw,5.5rem)] font-bold text-white leading-none tracking-tight">Volunteering</h2>
+          <div className="reveal flex flex-col items-center sm:flex-row sm:items-end sm:justify-between mb-10 gap-2">
+            <p className="hidden sm:block text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Volunteering ...</p>
+            <h2 className="text-[clamp(2.5rem,7vw,5.5rem)] font-bold text-white leading-none tracking-tight text-center sm:text-right">Volunteering</h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-4 mb-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16 md:mb-24">
             {volunteering.map(({ title, org, period, duration, body, link }, i) => (
               <div key={title}
                 className="reveal lift group border border-[#282828] rounded-2xl px-6 py-6 hover:bg-white hover:border-white transition-all duration-200 flex flex-col gap-4"
@@ -154,12 +154,12 @@ export default function Extras() {
           </div>
 
           {/* Certifications */}
-          <div className="reveal flex items-end justify-between mb-10">
-            <p className="text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Certifications ...</p>
-            <h2 className="text-[clamp(2.5rem,7vw,5.5rem)] font-bold text-white leading-none tracking-tight">Certifications</h2>
+          <div className="reveal flex flex-col items-center sm:flex-row sm:items-end sm:justify-between mb-10 gap-2">
+            <p className="hidden sm:block text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Certifications ...</p>
+            <h2 className="text-[clamp(2.5rem,7vw,5.5rem)] font-bold text-white leading-none tracking-tight text-center sm:text-right">Certifications</h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {certifications.map((cert, i) => (
               <button
                 key={cert.title}

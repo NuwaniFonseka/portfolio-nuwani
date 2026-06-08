@@ -91,7 +91,7 @@ function ProjectCard({ p }) {
   return (
     <article
       className="lift group rounded-2xl overflow-hidden border border-[#1c1c1c] hover:border-white flex flex-col transition-all duration-200"
-      style={{ width: '300px', background: '#111' }}
+      style={{ width: 'min(300px, 80vw)', background: '#111' }}
     >
       {/* image */}
       <div className="overflow-hidden shrink-0" style={{ height: '160px' }}>
@@ -145,12 +145,12 @@ export default function Projects() {
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi])
 
   return (
-    <section id="projects" className="py-28 border-t border-[#181818] overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="projects" className="py-16 md:py-28 border-t border-[#181818] overflow-hidden">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
-        <div className="reveal flex items-end justify-between mb-12">
-          <p className="text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Projects ...</p>
-          <h2 className="text-[clamp(3.5rem,10vw,8rem)] font-bold text-white leading-none tracking-tight">Projects</h2>
+        <div className="reveal flex flex-col items-center sm:flex-row sm:items-end sm:justify-between mb-8 md:mb-12 gap-2">
+          <p className="hidden sm:block text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Projects ...</p>
+          <h2 className="text-[clamp(3.5rem,10vw,8rem)] font-bold text-white leading-none tracking-tight text-center sm:text-right">Projects</h2>
         </div>
 
         <div className="reveal flex items-center justify-between mb-8">

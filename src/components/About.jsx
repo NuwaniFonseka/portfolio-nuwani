@@ -18,15 +18,15 @@ const skillGroups = [
 
 export default function About() {
   return (
-    <section id="about" className="py-28 px-6 border-t border-[#1e1e1e]">
+    <section id="about" className="py-16 md:py-28 px-4 sm:px-6 border-t border-[#1e1e1e]">
       <div className="max-w-6xl mx-auto">
 
-        <div className="reveal flex items-end justify-between mb-12">
-          <p className="text-[11px] tracking-[0.2em] uppercase text-[#777]">... / About me ...</p>
-          <h2 className="text-[clamp(3rem,9vw,7rem)] font-bold text-white leading-none tracking-tight">About Me</h2>
+        <div className="reveal flex flex-col items-center sm:flex-row sm:items-end sm:justify-between mb-12 gap-2">
+          <p className="hidden sm:block text-[11px] tracking-[0.2em] uppercase text-[#777]">... / About me ...</p>
+          <h2 className="text-[clamp(3rem,9vw,7rem)] font-bold text-white leading-none tracking-tight text-center sm:text-right">About Me</h2>
         </div>
 
-        <p className="reveal text-base md:text-lg text-[#aaa] leading-relaxed max-w-2xl mb-12">
+        <p className="reveal text-base md:text-lg text-[#aaa] leading-relaxed max-w-2xl mb-12 text-center sm:text-left">
           Detail-oriented and self-driven undergraduate. Known for strong{' '}
           <span className="text-[#ccc] font-semibold">attention to detail</span>,{' '}
           <span className="text-[#ccc] font-semibold">adaptability</span>, and initiative
@@ -34,7 +34,7 @@ export default function About() {
         </p>
 
         {/* highlight cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-10">
           {highlights.map(({ title, body }, i) => (
             <div key={title}
               className="reveal lift group border border-[#282828] rounded-xl px-5 py-5 hover:bg-white hover:border-white transition-all duration-200 cursor-default"
@@ -45,18 +45,18 @@ export default function About() {
           ))}
         </div>
 
-        <div className="reveal mb-20">
+        <div className="reveal mb-16 md:mb-20 flex justify-center sm:justify-start">
           <a href="/Nuwani_cv.pdf" download
             className="btn inline-flex items-center gap-3 bg-white text-black text-[11px] tracking-[0.18em] uppercase px-6 py-3 rounded-full hover:bg-black hover:text-white transition-all duration-200 font-semibold">
             Download CV →
           </a>
         </div>
 
-        <div className="reveal flex items-end justify-between mb-8">
-          <p className="text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Skills ...</p>
-          <h3 className="text-[clamp(2rem,6vw,4.5rem)] font-bold text-white leading-none tracking-tight">Tech Stack</h3>
+        <div className="reveal flex flex-col items-center sm:flex-row sm:items-end sm:justify-between mb-8 gap-2">
+          <p className="hidden sm:block text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Skills ...</p>
+          <h3 className="text-[clamp(2rem,6vw,4.5rem)] font-bold text-white leading-none tracking-tight text-center sm:text-right">Tech Stack</h3>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {skillGroups.map(({ title, items }, i) => (
             <div key={title}
               className="reveal lift group border border-[#282828] rounded-xl px-4 py-4 hover:bg-white hover:border-white transition-all duration-200 cursor-default"

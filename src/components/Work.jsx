@@ -18,18 +18,18 @@ const jobs = [
 
 export default function Work() {
   return (
-    <section id="work" className="py-28 px-6 border-t border-[#1e1e1e]">
+    <section id="work" className="py-16 md:py-28 px-4 sm:px-6 border-t border-[#1e1e1e]">
       <div className="max-w-6xl mx-auto">
 
-        <div className="reveal flex items-end justify-between mb-16">
-          <p className="text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Work ...</p>
-          <h2 className="text-[clamp(4rem,13vw,10rem)] font-bold text-white leading-none tracking-tight">Work</h2>
+        <div className="reveal flex flex-col items-center sm:flex-row sm:items-end sm:justify-between mb-12 md:mb-16 gap-2">
+          <p className="hidden sm:block text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Work ...</p>
+          <h2 className="text-[clamp(4rem,13vw,10rem)] font-bold text-white leading-none tracking-tight text-center sm:text-right">Work</h2>
         </div>
 
         <div className="space-y-6">
           {jobs.map((job, i) => (
             <div key={i}
-              className="reveal lift group border border-[#282828] rounded-2xl p-8 hover:bg-white hover:border-white transition-all duration-200">
+              className="reveal lift group border border-[#282828] rounded-2xl p-5 md:p-8 hover:bg-white hover:border-white transition-all duration-200">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
                 <div>
                   <h3 className="text-xl font-bold text-white group-hover:text-black mb-1 transition-colors duration-200">{job.role}</h3>

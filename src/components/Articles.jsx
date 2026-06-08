@@ -1,18 +1,18 @@
 export default function Articles() {
   return (
-    <section id="research" className="py-28 border-t border-[#1e1e1e]">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="research" className="py-16 md:py-28 border-t border-[#1e1e1e]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
         {/* header row */}
-        <div className="reveal flex items-end justify-between mb-16">
-          <p className="text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Research ...</p>
-          <h2 className="text-[clamp(3rem,9vw,7rem)] font-bold text-white leading-none tracking-tight">
+        <div className="reveal flex flex-col items-center sm:flex-row sm:items-end sm:justify-between mb-12 md:mb-16 gap-2">
+          <p className="hidden sm:block text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Research ...</p>
+          <h2 className="text-[clamp(3rem,9vw,7rem)] font-bold text-white leading-none tracking-tight text-center sm:text-right">
             Publications
           </h2>
         </div>
 
         {/* featured card */}
-        <div className="reveal lift group border border-[#282828] rounded-2xl p-8 md:p-10 hover:bg-white hover:border-white transition-all duration-200">
+        <div className="reveal lift group border border-[#282828] rounded-2xl p-5 md:p-10 hover:bg-white hover:border-white transition-all duration-200">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-8">
 
             {/* left */}

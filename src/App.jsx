@@ -36,7 +36,7 @@ export default function App() {
         <Extras />
         <Contact />
       </main>
-      <footer className="border-t border-[#1a1a1a] py-6 px-6 text-center">
+      <footer className="border-t border-[#1a1a1a] py-6 px-4 sm:px-6 text-center">
         <p className="text-[11px] text-[#444]">© {new Date().getFullYear()} Nuwani Fonseka. All rights reserved.</p>
       </footer>
       <ScrollToTop />

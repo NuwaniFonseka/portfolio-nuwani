@@ -4,10 +4,14 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background-color: #0d0d0d;
   color: #e0e0e0;
   font-family: 'JetBrains Mono', monospace;

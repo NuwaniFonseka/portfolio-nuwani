@@ -38,12 +38,12 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-32 px-6 border-t border-[#1a1a1a]">
+    <section id="contact" className="py-16 md:py-32 px-4 sm:px-6 border-t border-[#1a1a1a]">
       <div className="max-w-6xl mx-auto">
 
-        <div className="reveal flex items-end justify-between mb-16">
-          <p className="text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Contact ...</p>
-          <h2 className="text-[clamp(3.5rem,10vw,8rem)] font-bold text-white leading-none tracking-tight">Contact</h2>
+        <div className="reveal flex flex-col items-center sm:flex-row sm:items-end sm:justify-between mb-12 md:mb-16 gap-2">
+          <p className="hidden sm:block text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Contact ...</p>
+          <h2 className="text-[clamp(3.5rem,10vw,8rem)] font-bold text-white leading-none tracking-tight text-center sm:text-right">Contact</h2>
         </div>
 
         {/* nav repeat */}
@@ -57,7 +57,7 @@ export default function Contact() {
         </div>
 
         {/* two-col */}
-        <div className="grid lg:grid-cols-2 gap-16 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-16">
 
           {/* left */}
           <div className="reveal flex flex-col justify-between gap-10">
