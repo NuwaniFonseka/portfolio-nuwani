@@ -1,0 +1,183 @@
+import useEmblaCarousel from 'embla-carousel-react'
+import { useCallback } from 'react'
+
+const projects = [
+  {
+    name: 'Akura',
+    subtitle: 'Dyslexia-Aware Sinhala Essay Grader',
+    label: 'Research · IEEE',
+    year: '2025–2026',
+    image: '/projects/project8.jpg',
+    tags: ['Python', 'FastAPI', 'PyTorch', 'XLM-RoBERTa', 'Docker', 'GCP'],
+    description: 'IEEE ICHORA 2026 publication. Fairness-aware semantic evaluation using fine-tuned XLM-RoBERTa with SPD/DIR bias metrics. <1.2s warm latency on Cloud Run.',
+    github: 'https://github.com/25-26J-433-RP',
+    live: 'https://akura-qa.vercel.app',
+  },
+  {
+    name: 'CV Matcher MAS',
+    subtitle: 'Multi-Agent Resume & Job Match Assistant',
+    label: 'AI · Multi-Agent',
+    year: '2025',
+    image: '/projects/project8.jpg',
+    tags: ['Python', 'LangGraph', 'Ollama', 'Streamlit', 'pytest'],
+    description: 'Locally hosted multi-agent system using LangGraph and Ollama. Fully offline at zero API cost. 4-node pipeline with quality-guard validation.',
+    github: 'https://github.com/y4-systems/cv-matcher-mas',
+  },
+  {
+    name: 'LeaveFlow',
+    subtitle: 'Leave Management System',
+    label: 'Full-Stack · Cloud',
+    year: '2026',
+    image: '/projects/project2.jpg',
+    tags: ['React.js', 'ASP.NET Core', 'PostgreSQL', 'Supabase', 'Docker'],
+    description: 'Production-ready cloud-native leave management with role-based workflows, audit logging, JWT auth, and CI/CD on Google Cloud Run.',
+    github: 'https://github.com/NuwaniFonseka/leaveflow-dotnet-api',
+    live: 'https://leaveflow-dotnet-api.vercel.app',
+  },
+  {
+    name: 'FoodFlix',
+    subtitle: 'Cloud-Native Food Ordering Platform',
+    label: 'Microservices · K8s',
+    year: 'May 2025',
+    image: '/projects/project3.jpg',
+    tags: ['Node.js', 'React.js', 'MongoDB', 'Stripe', 'Docker', 'Kubernetes'],
+    description: 'Scalable food ordering via microservices. Stripe payments, SendGrid email notifications. Containerized with Docker on Kubernetes.',
+    github: 'https://github.com/NuwaniFonseka/FoodFlix',
+  },
+  {
+    name: 'EV Charging Station',
+    subtitle: 'Booking & Management System',
+    label: 'Enterprise · Mobile',
+    year: '2025',
+    image: '/projects/project1.jpg',
+    tags: ['React.js', 'ASP.NET Core', 'MongoDB', 'Kotlin', 'SQLite'],
+    description: 'Station management, real-time slot availability, backoffice UI, JWT auth. Native Android app with offline SQLite caching.',
+    github: 'https://github.com/y4-systems/ev-station-booking-system-web',
+    live: 'https://ev-station-booking-system-web.vercel.app',
+  },
+  {
+    name: 'Shopping Eye',
+    subtitle: 'Smart Shopping Mall Navigation',
+    label: 'MERN · RBAC',
+    year: '2024',
+    image: '/projects/project6.jpg',
+    tags: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
+    description: 'CRUD for mall stores with role-based access control (admin, store owner, user). Smart navigation and store discovery.',
+    github: 'https://github.com/NuwaniFonseka/Shopping-Eye-Extended_Shopping-Mall-Application',
+  },
+  {
+    name: 'Zero Waste',
+    subtitle: 'Smart Garbage Management System',
+    label: 'MERN · IoT',
+    year: '2024',
+    image: '/projects/project7.jpg',
+    tags: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
+    description: 'Waste collection tracking with backend controllers for collection centres and collectors. Smart routing and reporting dashboard.',
+    github: 'https://github.com/NuwaniFonseka/Zero-Waste_Garbage-Management-System',
+  },
+  {
+    name: 'Donate Path',
+    subtitle: 'Charity & Donation Mobile App',
+    label: 'Mobile · Flutter',
+    year: '2024',
+    image: '/projects/project5.jpg',
+    tags: ['Flutter', 'Firebase', 'Android'],
+    description: 'Charity and donation mobile platform built with Flutter and Firebase, facilitating seamless contributions and real-time updates.',
+    github: 'https://github.com/NuwaniFonseka/Donate-Path_Charity-Donation-Mobile-Application',
+  },
+]
+
+function ProjectCard({ p }) {
+  return (
+    <article
+      className="lift group rounded-2xl overflow-hidden border border-[#1c1c1c] hover:border-white flex flex-col transition-all duration-200"
+      style={{ width: '300px', background: '#111' }}
+    >
+      {/* image */}
+      <div className="overflow-hidden shrink-0" style={{ height: '160px' }}>
+        <img
+          src={p.image}
+          alt={p.name}
+          className="w-full h-full object-cover"
+        />
+      </div>
+
+      {/* body */}
+      <div className="flex flex-col flex-1 p-5 group-hover:bg-white transition-colors duration-200">
+        <div className="w-5 h-px bg-[#444] group-hover:bg-black mb-4 transition-colors duration-200" />
+
+        <p className="text-[11px] tracking-[0.15em] uppercase text-[#777] group-hover:text-black mb-1 transition-colors duration-200">{p.label}</p>
+        <h3 className="text-base font-bold text-white group-hover:text-black leading-snug transition-colors duration-200">{p.name}</h3>
+        <p className="text-[12px] text-[#777] group-hover:text-black mt-0.5 mb-4 italic transition-colors duration-200">{p.subtitle}</p>
+
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {p.tags.map((t) => (
+            <span key={t} className="text-[11px] px-2.5 py-1 rounded-full border border-[#333] group-hover:border-black text-[#888] group-hover:text-black transition-all duration-200">
+              {t}
+            </span>
+          ))}
+        </div>
+
+        <p className="text-[12px] text-[#aaa] group-hover:text-black leading-relaxed flex-1 mb-5 transition-colors duration-200">{p.description}</p>
+
+        <div className="flex gap-5 pt-3 border-t border-[#222] group-hover:border-black transition-colors duration-200">
+          {p.github && (
+            <a href={p.github} target="_blank" rel="noreferrer"
+              className="text-[11px] tracking-[0.12em] uppercase text-[#777] group-hover:text-black hover:underline transition-colors duration-200">
+              GitHub →
+            </a>
+          )}
+          {p.live && (
+            <a href={p.live} target="_blank" rel="noreferrer"
+              className="text-[11px] tracking-[0.12em] uppercase text-[#777] group-hover:text-black hover:underline transition-colors duration-200">
+              Live →
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+export default function Projects() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, align: 'start', dragFree: true })
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi])
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi])
+
+  return (
+    <section id="projects" className="py-28 border-t border-[#181818] overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6">
+
+        <div className="reveal flex items-end justify-between mb-12">
+          <p className="text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Projects ...</p>
+          <h2 className="text-[clamp(3.5rem,10vw,8rem)] font-bold text-white leading-none tracking-tight">Projects</h2>
+        </div>
+
+        <div className="reveal flex items-center justify-between mb-8">
+          <span className="text-[11px] text-[#666]">{projects.length} projects · drag to explore</span>
+          <div className="flex gap-2">
+            <button onClick={scrollPrev}
+              className="w-9 h-9 rounded-full border border-[#333] text-[#888] hover:border-white hover:text-white transition-all flex items-center justify-center text-sm">
+              ←
+            </button>
+            <button onClick={scrollNext}
+              className="w-9 h-9 rounded-full border border-[#333] text-[#888] hover:border-white hover:text-white transition-all flex items-center justify-center text-sm">
+              →
+            </button>
+          </div>
+        </div>
+
+        <div className="embla" ref={emblaRef}>
+          <div className="embla__container gap-4">
+            {projects.map((p) => (
+              <div key={p.name} className="embla__slide">
+                <ProjectCard p={p} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </section>
+  )
+}
