@@ -8,6 +8,7 @@ const projects = [
     label: 'Research · IEEE',
     year: '2025–2026',
     image: '/projects/project8.jpg',
+    imageFit: 'contain',
     tags: ['Python', 'FastAPI', 'PyTorch', 'XLM-RoBERTa', 'Docker', 'GCP'],
     description: 'IEEE ICHORA 2026 publication. Fairness-aware semantic evaluation using fine-tuned XLM-RoBERTa with SPD/DIR bias metrics. <1.2s warm latency on Cloud Run.',
     github: 'https://github.com/25-26J-433-RP',
@@ -18,10 +19,21 @@ const projects = [
     subtitle: 'Multi-Agent Resume & Job Match Assistant',
     label: 'AI · Multi-Agent',
     year: '2025',
-    image: '/projects/project8.jpg',
+    image: '/projects/cv-matcher.png',
     tags: ['Python', 'LangGraph', 'Ollama', 'Streamlit', 'pytest'],
     description: 'Locally hosted multi-agent system using LangGraph and Ollama. Fully offline at zero API cost. 4-node pipeline with quality-guard validation.',
     github: 'https://github.com/y4-systems/cv-matcher-mas',
+  },
+  {
+    name: 'EV Charging Station',
+    subtitle: 'Booking & Management System',
+    label: 'Enterprise · Mobile',
+    year: '2025',
+    image: '/projects/project1.jpg',
+    tags: ['React.js', 'ASP.NET Core', 'MongoDB', 'Kotlin', 'SQLite'],
+    description: 'Station management, real-time slot availability, backoffice UI, JWT auth. Native Android app with offline SQLite caching.',
+    github: 'https://github.com/y4-systems/ev-station-booking-system-web',
+    live: 'https://ev-station-booking-system-web.vercel.app',
   },
   {
     name: 'LeaveFlow',
@@ -43,17 +55,6 @@ const projects = [
     tags: ['Node.js', 'React.js', 'MongoDB', 'Stripe', 'Docker', 'Kubernetes'],
     description: 'Scalable food ordering via microservices. Stripe payments, SendGrid email notifications. Containerized with Docker on Kubernetes.',
     github: 'https://github.com/NuwaniFonseka/FoodFlix',
-  },
-  {
-    name: 'EV Charging Station',
-    subtitle: 'Booking & Management System',
-    label: 'Enterprise · Mobile',
-    year: '2025',
-    image: '/projects/project1.jpg',
-    tags: ['React.js', 'ASP.NET Core', 'MongoDB', 'Kotlin', 'SQLite'],
-    description: 'Station management, real-time slot availability, backoffice UI, JWT auth. Native Android app with offline SQLite caching.',
-    github: 'https://github.com/y4-systems/ev-station-booking-system-web',
-    live: 'https://ev-station-booking-system-web.vercel.app',
   },
   {
     name: 'Shopping Eye',
@@ -85,6 +86,56 @@ const projects = [
     description: 'Charity and donation mobile platform built with Flutter and Firebase, facilitating seamless contributions and real-time updates.',
     github: 'https://github.com/NuwaniFonseka/Donate-Path_Charity-Donation-Mobile-Application',
   },
+  {
+    name: 'IELTS Master App',
+    subtitle: 'IELTS Preparation Mobile App',
+    label: 'Mobile · Education',
+    year: '2024',
+    image: '/projects/ielts.png',
+    tags: ['Kotlin', 'Android Studio', 'Firebase'],
+    description: 'Mobile app for IELTS preparation covering all four skills — Listening, Reading, Writing, and Speaking — with practice modules and progress tracking.',
+    github: 'https://github.com/NuwaniFonseka/IELTS_Mastet_App',
+  },
+  {
+    name: 'Tasky',
+    subtitle: 'Task Management Mobile App',
+    label: 'Mobile · Android',
+    year: '2024',
+    image: '/projects/tasky.jpg',
+    tags: ['Kotlin', 'Android Studio', 'SQLite'],
+    description: 'Android task management app with task creation, completion tracking, and local SQLite persistence. Built as a mobile lab assignment.',
+    github: 'https://github.com/NuwaniFonseka/Mad_lab_test_04_todoapp',
+  },
+  {
+    name: 'Car Game',
+    subtitle: '2D Obstacle Avoidance Car Game',
+    label: 'Game · Android',
+    year: '2024',
+    image: '/projects/race.jpg',
+    tags: ['Kotlin', 'Android Studio'],
+    description: 'A 2D car game featuring obstacle avoidance, speed progression, and score tracking. Built natively for Android.',
+    github: 'https://github.com/NuwaniFonseka/car_game',
+  },
+  {
+    name: 'Protons Security System',
+    subtitle: 'Camera Installation Management Platform',
+    label: 'Full-Stack · Chatbot',
+    year: '2024',
+    image: '/projects/security.png',
+    tags: ['React.js', 'Node.js', 'MongoDB'],
+    description: 'Contributed the Feedback Management module and AI Chatbot to a security camera installation and management system for Protons.',
+    github: 'https://github.com/NuwaniFonseka/Protons-Security-Camera-Installation-System',
+  },
+  {
+    name: 'Vehicle Rental System',
+    subtitle: 'Vehicle Rental Management System',
+    label: 'OOP · Java',
+    year: '2023',
+    image: '/projects/car.png',
+    tags: ['Java', 'OOP'],
+    description: 'Object-oriented vehicle rental management system covering booking, vehicle availability, customer records, and rental history.',
+    github: 'https://github.com/NuwaniFonseka/Y2S1_OOP_PROJECT',
+  },
 ]
 
 function ProjectCard({ p }) {
@@ -94,13 +145,27 @@ function ProjectCard({ p }) {
       style={{ width: 'min(300px, 80vw)', background: '#111' }}
     >
       {/* image */}
-      <div className="overflow-hidden shrink-0" style={{ height: '160px' }}>
-        <img
-          src={p.image}
-          alt={p.name}
-          className="w-full h-full object-cover"
-        />
-      </div>
+      {p.image ? (
+        <div
+          className="overflow-hidden shrink-0 flex items-center justify-center"
+          style={{ height: '160px', background: p.imageFit === 'contain' ? (p.imageBg || '#fff') : '#1a1a1a' }}
+        >
+          <img
+            src={p.image}
+            alt={p.name}
+            className={`w-full h-full ${p.imageFit === 'contain' ? 'object-contain p-6' : 'object-cover object-center'}`}
+          />
+        </div>
+      ) : (
+        <div
+          className="shrink-0 flex items-center justify-center"
+          style={{ height: '160px', background: p.imageBanner || '#111' }}
+        >
+          <span className="text-[2rem] font-bold tracking-tight text-white opacity-20 select-none">
+            {p.bannerText || p.name}
+          </span>
+        </div>
+      )}
 
       {/* body */}
       <div className="flex flex-col flex-1 p-5 group-hover:bg-white transition-colors duration-200">

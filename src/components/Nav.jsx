@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-const links = ['Main', 'About', 'Work', 'Projects', 'Research', 'Extras', 'Contact']
+const links = ['Main', 'About', 'Education', 'Work', 'Projects', 'Research', 'Extras', 'Contact']
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)

@@ -1,19 +1,20 @@
 const highlights = [
-  { title: 'Current Role',  body: 'Software Developer Intern\n7 Months Experience' },
-  { title: 'Education',     body: 'BSc (Hons) Software\nEngineering · SLIIT' },
+  { title: 'Current Role',  body: 'Software Engineer Intern\n7 Months Experience' },
+  { title: 'GPA',           body: '3.42 / 4.0\nDean\'s List · Year 4, Sem 1' },
   { title: 'Languages',     body: 'Sinhala (Native)\nEnglish (Fluent)' },
   { title: 'Location',      body: 'Negombo, Sri Lanka' },
 ]
 
 const skillGroups = [
-  { title: 'Backend & Cloud',         items: 'ASP.NET Core (.NET 8) / Node.js / Express.js / FastAPI / JWT / Google Cloud Run' },
-  { title: 'Frontend',                items: 'React.js / Next.js / React Native / Tailwind CSS / JavaScript / Vite' },
-  { title: 'Databases',               items: 'PostgreSQL / Supabase / MongoDB / MySQL / SQLite / Firebase' },
-  { title: 'DevOps & CI/CD',          items: 'Docker / Kubernetes / GitHub Actions / Cloud Deployment' },
-  { title: 'AI & ML',                 items: 'LangGraph / Ollama / XLM-RoBERTa / Hugging Face / PyTorch / NLP' },
-  { title: 'Programming & Research',  items: 'Java / C# / Python / Machine Learning / Fairness-Aware AI' },
-  { title: 'Mobile Development',      items: 'Kotlin / Android Studio / SQLite / MVVM Architecture' },
-  { title: 'Testing & QA',            items: 'JUnit / Selenium / Jest / pytest / Snyk / Manual Testing' },
+  { title: 'Backend',               items: 'Node.js / Express.js / ASP.NET Core (.NET 8) / Python / FastAPI' },
+  { title: 'Frontend',              items: 'React.js / Next.js / Tailwind CSS / Bootstrap / HTML / CSS / JavaScript' },
+  { title: 'Mobile',                items: 'React Native / Kotlin / Flutter / Android Studio' },
+  { title: 'Databases',             items: 'PostgreSQL / MongoDB / MySQL / SQLite / Firebase / Supabase' },
+  { title: 'DevOps & CI/CD',        items: 'Docker / Kubernetes / GitHub Actions / Google Cloud Run / Vercel' },
+  { title: 'AI & ML',               items: 'LangGraph / Ollama / XLM-RoBERTa / Hugging Face / PyTorch' },
+  { title: 'Programming Languages', items: 'Java / C# / C / C++' },
+  { title: 'Testing & QA',          items: 'JUnit / Selenium / Jest / pytest / Snyk / Manual Testing / UI/UX Testing' },
+  { title: 'Tools & IDEs',          items: 'Git / GitHub / VS Code / Visual Studio / IntelliJ IDEA / Android Studio / Figma / Draw.io / Trello / Postman / Streamlit' },
 ]
 
 export default function About() {
@@ -26,11 +27,11 @@ export default function About() {
           <h2 className="text-[clamp(3rem,9vw,7rem)] font-bold text-white leading-none tracking-tight text-center sm:text-right">About Me</h2>
         </div>
 
-        <p className="reveal text-base md:text-lg text-[#aaa] leading-relaxed max-w-2xl mb-12 text-center sm:text-left">
-          Detail-oriented and self-driven undergraduate. Known for strong{' '}
-          <span className="text-[#ccc] font-semibold">attention to detail</span>,{' '}
-          <span className="text-[#ccc] font-semibold">adaptability</span>, and initiative
-          in both academic and production environments.
+        <p className="reveal text-[14px] sm:text-[15px] text-[#aaa] leading-relaxed max-w-2xl mb-12 text-center sm:text-left">
+          Software Engineering undergraduate at SLIIT building full-stack web apps,{' '}
+          <span className="text-[#ccc] font-semibold">AI/ML systems</span>, and{' '}
+          <span className="text-[#ccc] font-semibold">cloud-native microservices</span>.
+          Published IEEE researcher with a passion for accessible and fair technology.
         </p>
 
         {/* highlight cards */}
@@ -54,7 +55,7 @@ export default function About() {
 
         <div className="reveal flex flex-col items-center sm:flex-row sm:items-end sm:justify-between mb-8 gap-2">
           <p className="hidden sm:block text-[11px] tracking-[0.2em] uppercase text-[#777]">... / Skills ...</p>
-          <h3 className="text-[clamp(2rem,6vw,4.5rem)] font-bold text-white leading-none tracking-tight text-center sm:text-right">Tech Stack</h3>
+          <h3 className="text-[clamp(3rem,9vw,7rem)] font-bold text-white leading-none tracking-tight text-center sm:text-right">Tech Stack</h3>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {skillGroups.map(({ title, items }, i) => (
